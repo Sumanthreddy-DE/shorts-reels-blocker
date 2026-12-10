@@ -1,0 +1,15 @@
+
+# Session handoff files: kept on disk, not published
+/STATE.md
+/SESSION-END.md
+/BACKLOG.md
+
+# Build output and local machine files
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+*.keystore
+*.jks
+.worktrees/

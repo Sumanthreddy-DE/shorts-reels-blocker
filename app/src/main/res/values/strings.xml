@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Shorts &amp; Reels Blocker</string>
+    <string name="service_description">Watches only the YouTube app. After 5 minutes of Shorts it goes to the home screen and keeps YouTube closed for 30 minutes. Nothing leaves the phone: the app has no internet permission.</string>
+</resources>
