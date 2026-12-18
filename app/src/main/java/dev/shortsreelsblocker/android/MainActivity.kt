@@ -37,7 +37,8 @@ class MainActivity : Activity() {
         }
         val refresh = Button(this).apply { text = "Refresh"; setOnClickListener { refresh() } }
         listOf(status, openSettings, testMode, refresh).forEach { col.addView(it) }
-        setContentView(ScrollView(this).apply { addView(col) })
+        // targetSdk 35 forces edge-to-edge on Android 15+: without this the first lines sit under the status bar.
+        setContentView(ScrollView(this).apply { fitsSystemWindows = true; addView(col) })
     }
 
     override fun onResume() {
