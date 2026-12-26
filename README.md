@@ -27,8 +27,9 @@ Endless short-video scrolling makes it easy to lose hours to YouTube Shorts and 
 
 ## Status and roadmap
 
-- **Works today:** The YouTube Shorts limit and lock on Android.
-- **New in v0.2.0, not verified on a real phone yet:** the night block, opening YouTube on normal videos, and the protection while a block runs.
+- **Works today:** The YouTube Shorts limit and lock, the night block, and opening YouTube on normal videos.
+- **Tested for v0.2.0 on one phone (2026-12-26):** the 1-minute night test closed Brave, Chrome and X, and YouTube opened on normal videos instead of Shorts.
+- **Not tested on a phone yet:** a full night, and the protection while a block runs.
 - **Planned, not built yet:**
   - Instagram Reels blocking on Android.
   - A Chrome extension for YouTube Shorts and Instagram Reels on the laptop.
