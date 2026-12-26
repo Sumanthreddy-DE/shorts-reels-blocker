@@ -38,3 +38,8 @@ src/
 ## Decision log
 
 <!-- YYYY-MM-DD — decision — why (one line each) -->
+
+- 2026-12-26 — The 30-minute lock covers Shorts only, not all of YouTube (replaces the v1 constraint) — YouTube reopens on the Shorts player, so a full lock meant normal videos could never be reached.
+- 2026-12-26 — Leaving Shorts is a ladder: Back, then the Subscriptions link, then the phone home screen — no single exit is certain on every YouTube version, and the last step keeps the lock closed.
+- 2026-12-26 — The night block is a list of blocked apps, not a list of allowed ones — calls, alarms, maps and travel apps can never be blocked by mistake.
+- 2026-12-26 — Night settings can change only between the end of the block and 18:00, and test mode ends after 10 minutes — neither can be used as a way out in the evening.

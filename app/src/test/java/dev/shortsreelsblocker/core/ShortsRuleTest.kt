@@ -42,11 +42,43 @@ class ShortsRuleTest {
         assertEquals(180, ds2.indexOfFirst { it.action == Action.GO_HOME })
     }
 
-    @Test fun lockBlocksAllYoutubeUntilItEnds() {
+    @Test fun lockBlocksShortsUntilItEndsButNotVideos() {
         val locked = RuleState(lockUntilMs = 10_000_000)
-        assertEquals(Action.GO_HOME, rule.tick(locked, 9_999_999, true, false).action)
-        assertEquals(Action.GO_HOME, rule.tick(locked, 5_000_000, true, true).action)
-        assertEquals(Action.NONE, rule.tick(locked, 10_000_000, true, false).action)
+        assertEquals(Action.LEAVE_SHORTS, rule.tick(locked, 5_000_000, true, true).action)
+        assertEquals(Action.LEAVE_SHORTS, rule.tick(locked, 9_999_999, true, true).action)
+        assertEquals(Action.NONE, rule.tick(locked, 5_000_000, true, false).action)
+        assertEquals(Action.NONE, rule.tick(locked, 10_000_000, true, true).action)
+    }
+
+    @Test fun shortsStayBlockedForTheWholeLock() {
+        val (a, _) = run(rule, RuleState(), 1_000, 301, yt = true, shorts = true)
+        val (_, ds) = run(rule, a, 302_000, 30 * 60 - 1, yt = true, shorts = true)
+        assertTrue(ds.all { it.action == Action.LEAVE_SHORTS })
+    }
+
+    @Test fun openingOnShortsIsMovedToVideos() {
+        val before = RuleState(lastTickMs = 1_000, shortsMs = 100_000)
+        val open = rule.tick(before, 100_000, true, true)
+        assertEquals(Action.LEAVE_SHORTS, open.action)
+        assertEquals(100_000L, open.state.shortsMs)
+        // Shorts can also appear over the homepage a few seconds after the start.
+        val home = rule.tick(before, 100_000, true, false)
+        assertEquals(Action.NONE, home.action)
+        assertEquals(Action.LEAVE_SHORTS, rule.tick(home.state, 103_000, true, true).action)
+    }
+
+    @Test fun tappingShortsLaterStillPlaysAndCounts() {
+        var s = rule.tick(RuleState(lastTickMs = 1_000), 100_000, true, false).state
+        s = run(rule, s, 101_000, 5, yt = true, shorts = false).first
+        val (end, ds) = run(rule, s, 106_000, 11, yt = true, shorts = true)
+        assertTrue(ds.all { it.action == Action.NONE })
+        assertEquals(10_000L, end.shortsMs)
+    }
+
+    @Test fun shortBreakIsNotANewOpening() {
+        val a = rule.tick(RuleState(), 1_000, true, true).state
+        assertEquals(Action.NONE, rule.tick(a, 1_000 + 60_000, true, true).action)
+        assertEquals(Action.LEAVE_SHORTS, rule.tick(a, 1_000 + 60_001, true, true).action)
     }
 
     @Test fun lockDoesNotCountShortsTime() {
@@ -63,7 +95,7 @@ class ShortsRuleTest {
 
     @Test fun longGapBetweenTicksIsCapped() {
         val a = rule.tick(RuleState(), 1_000, true, true).state
-        val b = rule.tick(a, 1_000 + 600_000, true, true).state
+        val b = rule.tick(a, 1_000 + 30_000, true, true).state
         assertEquals(5_000L, b.shortsMs)
     }
 

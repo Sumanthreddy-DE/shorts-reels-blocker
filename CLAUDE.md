@@ -1,6 +1,6 @@
 # shorts-reels-blocker
 
-Android app for personal use: after 5 minutes of YouTube Shorts it presses Home and keeps YouTube closed for 30 minutes. Public repo later: keep personal data out of tracked files.
+Android app for personal use: after 5 minutes of YouTube Shorts it presses Home and keeps Shorts closed for 30 minutes (normal videos stay open); from 23:00 to 10:00 it closes YouTube, Instagram and Brave. Public repo: keep personal data out of tracked files.
 
 **Start here:** `docs/exec-plans/active/2026-12-10-shorts-guard-v1.md` (v1 plan, Task 1 first).
 

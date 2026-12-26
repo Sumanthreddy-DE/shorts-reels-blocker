@@ -16,7 +16,7 @@ object Notifier {
     }
 
     fun locked(c: Context, untilMs: Long) =
-        show(c, 1, "YouTube locked", "Shorts limit reached. YouTube opens again at " +
+        show(c, 1, "Shorts locked", "Shorts limit reached. Normal videos still work. Shorts open again at " +
             DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(untilMs)) + ".")
 
     fun detectionMaybeBroken(c: Context) =

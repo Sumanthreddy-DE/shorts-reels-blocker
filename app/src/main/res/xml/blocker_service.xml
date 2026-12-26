@@ -6,5 +6,5 @@
     android:canRetrieveWindowContent="true"
     android:canPerformGestures="false"
     android:notificationTimeout="200"
-    android:packageNames="com.google.android.youtube"
+    android:packageNames="com.google.android.youtube,com.brave.browser,com.instagram.android,com.android.chrome,com.twitter.android,com.android.settings,com.google.android.packageinstaller,com.android.packageinstaller"
     android:description="@string/service_description" />

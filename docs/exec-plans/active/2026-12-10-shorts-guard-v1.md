@@ -17,7 +17,7 @@
 - Shorts budget: 5 minutes of Shorts on screen. Normal YouTube videos never count.
 - The Shorts timer continues across breaks: 2 min Shorts, then normal videos, then Shorts again continues from 2 min. It resets to 0 only when the lock fires.
 - Action at 5 minutes: press Home (`GLOBAL_ACTION_HOME`). No prompt, no confirmation.
-- Lock: 30 minutes. During the lock, every YouTube open goes straight Home, normal videos included.
+- Lock: 30 minutes. ~~During the lock, every YouTube open goes straight Home, normal videos included.~~ Replaced 2026-12-26: the lock covers Shorts only, see the `ARCHITECTURE.md` decision log.
 - Privacy: no `android.permission.INTERNET` in the APK, ever. No screen text is stored; diagnostics keep only YouTube view IDs, in memory.
 - Silent failure is not allowed: if 3 hours of YouTube use pass without one Shorts detection, show a notification that detection may be broken.
 - The repo will become public: no personal data (names, phone model, email, paths with the user name) in tracked files. The signing keystore is never committed.

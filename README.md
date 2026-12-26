@@ -1,19 +1,22 @@
 # Shorts & Reels Blocker
 
-An Android YouTube Shorts blocker with a time limit: after 5 minutes of Shorts it sends you to the home screen and keeps YouTube closed for 30 minutes.
+An Android YouTube Shorts blocker with a time limit: after 5 minutes of Shorts it sends you to the home screen and keeps Shorts closed for 30 minutes, while normal videos stay open. At night it keeps YouTube, Instagram and Brave closed.
 
 ## Why
 
-Endless short-video scrolling makes it easy to lose hours to YouTube Shorts and Instagram Reels. A hard block often backfires because you turn it off the first time someone sends you a clip. A reminder popup is too easy to dismiss without thinking. A 5-minute budget lets you watch an occasional clip without fighting the blocker. When the 5 minutes run out, a 30-minute lock on YouTube breaks the scroll loop for you.
+Endless short-video scrolling makes it easy to lose hours to YouTube Shorts and Instagram Reels. A hard block often backfires because you turn it off the first time someone sends you a clip. A reminder popup is too easy to dismiss without thinking. A 5-minute budget lets you watch an occasional clip without fighting the blocker. When the 5 minutes run out, a 30-minute lock on Shorts breaks the scroll loop for you.
 
 ## How it works
 
 - **5-minute Shorts budget that carries over:** Only time spent on the YouTube Shorts player counts. Normal YouTube videos never count. Leftover Shorts time carries across breaks and across days with no daily reset; it resets to zero only when the lock fires.
-- **Immediate exit at 5 minutes:** When your Shorts budget reaches 5 minutes, the app pauses the video, presses Back to leave the Shorts player, and presses Home, with no prompt or confirmation dialog. Pausing first stops YouTube from shrinking the video into a picture-in-picture mini window that keeps playing; if a YouTube mini window does appear during a lock, the app pauses it.
-- **30-minute lock on all of YouTube:** For the next 30 minutes, every time you open YouTube (including normal videos), the app sends you straight back to the home screen.
+- **Immediate exit at 5 minutes:** When your Shorts budget reaches 5 minutes, the app pauses the video, presses Back to leave the Shorts player, and presses Home, with no prompt or confirmation dialog. Pausing first stops YouTube from shrinking the video into a picture-in-picture mini window that keeps playing; if that Short still ends up in a mini window, the app pauses it.
+- **30-minute lock on Shorts:** For the next 30 minutes, every time Shorts appear, the app moves you to normal YouTube videos: it presses Back, and if Shorts are still there it opens the Subscriptions page. If both fail, it sends you to the home screen.
+- **YouTube opens on videos, not on Shorts:** YouTube can start on the Shorts player by itself. In the first 5 seconds after YouTube is opened, the app moves you to normal videos the same way, so Shorts play only after you tap them.
+- **Night block:** From 23:00 to 10:00, YouTube, Instagram and Brave go straight to the home screen. A switch adds Chrome and X. The times can be changed on the status screen, but only between the end of the block and 18:00, so not late in the evening. Calls, alarms and all other apps are never touched.
+- **Protection while a block runs:** During the night block or a Shorts lock, Settings and uninstall pages that show this app's name go to the home screen. The rest of Settings keeps working.
 - **Survives restarts and reboots:** Timer and lock state are saved locally on the device, so restarting the app or rebooting the phone does not clear an active lock.
 - **Detection warning:** If 3 hours of YouTube use pass without a single Shorts detection, the app posts a notification so you know a YouTube update may have changed its screen layout.
-- **Test mode:** A switch on the status screen lowers the limits to 20 seconds of Shorts and a 60-second lock so you can test the app without waiting 35 minutes.
+- **Test mode:** A switch on the status screen lowers the limits to 20 seconds of Shorts and a 60-second lock for 10 minutes, so you can test the app without waiting 35 minutes. A button runs the night block for 1 minute.
 
 ## Privacy
 
@@ -24,19 +27,19 @@ Endless short-video scrolling makes it easy to lose hours to YouTube Shorts and 
 
 ## Status and roadmap
 
-- **Works today:** YouTube Shorts blocking on Android (v1, currently being verified on a real phone).
+- **Works today:** The YouTube Shorts limit and lock on Android.
+- **New in v0.2.0, not verified on a real phone yet:** the night block, opening YouTube on normal videos, and the protection while a block runs.
 - **Planned, not built yet:**
   - Instagram Reels blocking on Android.
   - A Chrome extension for YouTube Shorts and Instagram Reels on the laptop.
-  - Optional protection against turning the app off or uninstalling it.
 
-Nothing in the planned list is built yet; this repository currently contains only the Android v1 app for YouTube Shorts.
+Nothing in the planned list is built yet; this repository currently contains only the Android app.
 
 ## Install
 
 Download `app-debug.apk` from this repository's GitHub Releases page.
 
-The app needs Android's Accessibility permission only to check whether the YouTube Shorts player is on screen and to press Home when your limit is reached; it is configured to watch only the YouTube app.
+The app needs Android's Accessibility permission only to see which app or page is on screen and to press Back or Home. It is configured to watch only YouTube, Brave, Instagram, Chrome, X, and the system Settings and app-install pages.
 
 1. Open `app-debug.apk` on your phone and allow your browser or Files app to install unknown apps when asked.
 2. If Google Play Protect blocks the install, tap **More details -> Install anyway** if it is offered. If it is not, open **Play Store -> profile picture -> Play Protect -> gear icon**, turn off **Scan apps with Play Protect**, install the APK, then turn scanning back on.
@@ -47,13 +50,14 @@ The app needs Android's Accessibility permission only to check whether the YouTu
 
 If **Allow restricted settings** never appears, install the APK from a computer with `adb install app-debug.apk` instead: Android does not restrict apps installed over USB.
 
-Updating: a newer `app-debug.apk` from Releases installs over the old one and keeps your Accessibility setting and timer state.
+Updating: a newer `app-debug.apk` from Releases installs over the old one and keeps your Accessibility setting and timer state. Install it while no block is running, because the install page is closed during a block.
 
 ## Known limits
 
-- Turning off Shorts & Reels Blocker in Accessibility settings, force-stopping it, or uninstalling it will stop the blocker.
-- Changing the phone's clock can bypass an active lock because the lock uses wall-clock time.
-- YouTube in a mobile browser (such as Chrome or Brave) and Instagram Reels are not watched yet.
+- While no block is running, you can turn the app off, force-stop it, or uninstall it. During a block the pages for that are closed only on phones that use the standard Android Settings and installer apps.
+- Changing the phone's clock can bypass an active lock because the locks use wall-clock time.
+- YouTube in a mobile browser does not count towards the Shorts limit, and Instagram Reels have no time limit yet.
+- The night block covers only the listed apps. Other browsers stay open.
 - A YouTube app update can change view IDs; the 3-hour warning notification catches this eventually, not instantly.
 - If YouTube's picture-in-picture mini window still opens on your phone after the limit, turn it off in **Settings -> Apps -> YouTube -> Picture-in-picture**.
 
